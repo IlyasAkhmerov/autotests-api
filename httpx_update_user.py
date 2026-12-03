@@ -1,6 +1,6 @@
 import httpx
 
-from utils.fakers import get_random_email
+from tools.fakers import get_random_email
 
 
 create_user_payload = {
