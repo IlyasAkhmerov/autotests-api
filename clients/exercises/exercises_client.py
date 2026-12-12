@@ -27,6 +27,13 @@ class GetExercisesQueryDict(TypedDict):
     courseId: str
 
 
+class GetExerciseResponseDict(TypedDict):
+    """
+    Описание структуры ответа получения упражнения.
+    """
+    exercise: Exercise
+
+
 class GetExercisesResponseDict(TypedDict):
     """
     Описание структуры ответа получения списка упражнений.
@@ -71,6 +78,18 @@ class UpdateExerciseRequestDict(TypedDict):
     orderIndex: int | None
     description: str | None
     estimatedTime: str | None
+
+
+class UpdateExerciseResponseDict(TypedDict):
+    """
+    Описание структуры ответа на создание упражнения.
+    """
+    title: str
+    maxScore: int
+    minScore: int
+    orderIndex: int
+    description: str
+    estimatedTime: str
 
 
 class ExercisesClient(APIClient):
@@ -124,7 +143,7 @@ class ExercisesClient(APIClient):
         """
         return self.delete(f"api/v1/exercises/{exercise_id}")
 
-    def get_exercise(self, exercise_id: str) -> Exercise:
+    def get_exercise(self, exercise_id: str) -> GetExerciseResponseDict:
         return self.get_exercise_api(exercise_id).json()
 
     def get_exercises(self, query: GetExercisesQueryDict) -> GetExercisesResponseDict:
@@ -133,7 +152,7 @@ class ExercisesClient(APIClient):
     def create_exercise(self, request: CreateExerciseRequestDict) -> CreateExerciseResponseDict:
         return self.create_exercise_api(request).json()
 
-    def update_exercise(self, exercise_id: str, request: UpdateExerciseRequestDict) -> CreateExerciseResponseDict:
+    def update_exercise(self, exercise_id: str, request: UpdateExerciseRequestDict) -> UpdateExerciseResponseDict:
         return self.update_exercise_api(exercise_id, request).json()
 
 
