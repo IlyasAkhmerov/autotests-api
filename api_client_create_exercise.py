@@ -55,12 +55,12 @@ print('Create course data:', create_course_response)
 # Создаем упражнение
 create_exercise_request = CreateExerciseRequestSchema(
     title="Exercise 1",
-    courseId=create_course_response.course.id,
-    maxScore=5,
-    minScore=1,
-    orderIndex=0,
+    course_id=create_course_response.course.id,
+    max_score=5,
+    min_score=1,
+    order_index=0,
     description='Exercise 1',
-    estimatedTime='5 minutes'
+    estimated_time='5 minutes'
 )
 create_exercise_response = exercises_client.create_exercise(create_exercise_request)
 print('Create exercise data:', create_exercise_response)

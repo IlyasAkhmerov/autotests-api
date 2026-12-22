@@ -2,7 +2,8 @@ from httpx import Response
 
 from clients.api_client import APIClient
 from clients.exercises.exercises_schema import GetExercisesQuerySchema, CreateExerciseRequestSchema, \
-    UpdateExerciseRequestSchema, GetExerciseResponseSchema, CreateExerciseResponseSchema, UpdateExerciseResponseSchema
+    UpdateExerciseRequestSchema, GetExerciseResponseSchema, CreateExerciseResponseSchema, UpdateExerciseResponseSchema, \
+    GetExercisesResponseSchema
 from clients.private_http_builder import AuthenticationUserSchema, get_private_http_client
 
 
@@ -17,7 +18,7 @@ class ExercisesClient(APIClient):
         :param query: Словарь с courseId.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
-        return self.get("api/v1/exercises", params=query)
+        return self.get("api/v1/exercises", params=query.model_dump(by_alias=True))
 
     def get_exercise_api(self, exercise_id: str) -> Response:
         """
@@ -61,16 +62,16 @@ class ExercisesClient(APIClient):
         get_exercise_response = self.get_exercise_api(exercise_id)
         return GetExerciseResponseSchema.model_validate_json(get_exercise_response.text)
 
-    def get_exercises(self, query: GetExercisesQuerySchema) -> GetExerciseResponseSchema:
+    def get_exercises(self, query: GetExercisesQuerySchema) -> GetExercisesResponseSchema:
         get_exercises_response = self.get_exercises_api(query)
-        return GetExerciseResponseSchema.model_validate_json(get_exercises_response.text)
+        return GetExercisesResponseSchema.model_validate_json(get_exercises_response.text)
 
     def create_exercise(self, request: CreateExerciseRequestSchema) -> CreateExerciseResponseSchema:
         create_exercise_response = self.create_exercise_api(request)
         return CreateExerciseResponseSchema.model_validate_json(create_exercise_response.text)
 
     def update_exercise(self, exercise_id: str, request: UpdateExerciseRequestSchema) -> UpdateExerciseResponseSchema:
-        update_exercise_response = self.update_exercise_api(exercise_id, request).json()
+        update_exercise_response = self.update_exercise_api(exercise_id, request)
         return UpdateExerciseResponseSchema.model_validate_json(update_exercise_response.text)
 
 def get_exercises_client(user: AuthenticationUserSchema) -> ExercisesClient:
