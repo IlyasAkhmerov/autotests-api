@@ -1,10 +1,10 @@
 import httpx
 
-from tools.fakers import get_random_email
+from tools.fakers import fake
 
 
 create_user_payload = {
-  "email": f"{get_random_email()}",
+  "email": f"{fake.email()}",
   "password": "string",
   "lastName": "string",
   "firstName": "string",
@@ -17,7 +17,7 @@ login_payload = {
 }
 
 update_user_payload = {
-    "email": f"{get_random_email()}",
+    "email": f"{fake.email()}",
     "lastName": "string",
     "firstName": "string",
     "middleName": "string"
